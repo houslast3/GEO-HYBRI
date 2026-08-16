@@ -1,0 +1,64 @@
+# Load the necessary python packages
+
+Artcle link for more information: 
+
+https://doi.org/10.1016/j.soildyn.2022.107662
+#Import libraries
+import matplotlib.pyplot as plt
+%matplotlib inline
+import numpy as np
+import pandas as pd
+# Load Test Sites Data
+# If test sites information csv format then load the CSV file into a Pandas dataframe
+#df = pd.read_csv('TestSites2.csv')
+# If test sites information excel format then load the excel file into a Pandas dataframe as follows
+df = pd.read_excel('TestSites.xlsx')
+
+# Extract the features
+#X = df.values
+X = df
+df.head()
+df.info()
+df.describe()
+
+# Load the developed CPT Model
+
+import xgboost as xgb
+model = xgb.XGBClassifier()
+model.load_model('MODEL_D_Liq_Jas_Dodagoudar.txt') #This .txt file is working fine.
+y_pred = model.predict(X)
+y_ProbPred = model.predict_proba(X)
+print (y_pred) #Deterministic class labels
+print (y_ProbPred) #Probabilistic class labels
+
+# Load the SHAP package
+%pip install shap
+### Load the SHAP explainer
+import shap
+explainer = shap.TreeExplainer(model) #Explainer corresponding to best model
+shap_values = explainer(X) # Shap value for the whole dataset
+See SHAP values
+shap_values
+## Get the local plots
+
+CIN = Case index number. It stands for the serial number corresponding to your case history.
+Put that serial number/row number of which you want to find SHAP plots.
+i = int(input("Enter CIN of your site to get Local Plot: "))
+#Local plots
+shap.plots.waterfall(shap_values[i], max_display=13)
+
+### GET THE GLOBAL PLOT
+#Global Bar plots
+shap.plots.bar(shap_values, max_display=17, show=False)
+
+# Prepared by: 
+
+#### Mr. KAUSHIK JAS, IITM, Chennai, Tamil Nadu, India
+
+Contact: ce19d202@smail.iitm.ac.in OR kaushik.jas.2013@gmail.com
+
+Website: https://sites.google.com/view/kaushikjasoffice3/home?authuser=0
+
+### Cite this model as:
+Jas, K., and Dodagoudar, G.R. (2023). "Explainable machine learning model for liquefaction potential assessment of soils using XGBoost-SHAP." Soil Dynamics and Earthquake Engineering.165:107662. https://doi.org/10.1016/j.soildyn.2022.107662.
+
