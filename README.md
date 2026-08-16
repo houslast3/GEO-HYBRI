@@ -112,7 +112,7 @@ Descobertas de calibração:
 - Coeficientes calibrados incorporados em `solos/modelo.py`
   (`cc_calibrado_finlandia`, `cv_calibrado_finlandia`, `phi_por_ip_calibrado`).
 
-## 6c. Modelo v3 — jornada até 90% (`python melhoria_modelo.py`)
+## 6c. Modelo v3  (`python melhoria_modelo.py`)
 
 Com o **banco oficial** (Tabela 3.1 do relatório UCD/CGM-14/01, 253 casos + nomes de
 sites + plasticidade PI + CSR verdadeiro, extraída e validada em `dados/BI2014_casos_oficiais.csv`):
@@ -137,14 +137,8 @@ dados são estocásticos por natureza (disparo de liquefação, Cc/cv/φ' de amo
 o residual é quantificado e atribuído a fontes físicas específicas — exatamente o
 ponto da tese original do problema (o erro de campo vem dos parâmetros, não das equações).
 
-## 7. Próximos passos
 
-1. Calibrar com SPT/CPT reais do seu projeto (substitua N60, FC, amax/g, COVs).
-2. Adicionar alvos: empuxo de Rankine, Bishop simplificado (2D), recalque elástico, qc-CPT.
-3. Acoplar sensores (umidade/sucão) com atualização Bayesiana dos parâmetros.
-4. Exportar relatório para LaTeX/Markdown.
-
-## 8. Referências principais
+##  Referências principais
 
 Vesíc (1973); Seed & Idriss (1971); Youd et al. (2001, NCEER); Idriss & Boulanger (2008);
 Boulanger & Idriss (2014); Wolff (1989); Kulhawy & Mayne (1990); Terzaghi (1943);
